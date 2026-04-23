@@ -1,0 +1,64 @@
+{
+	"name": "test-popup",
+	"version": "0.1.0",
+	"private": true,
+	"description": "Popup example",
+	"keywords": [
+		"html"
+	],
+	"homepage": "https://github.com/dieter.oberkofler@gmail.com/test-popup#readme",
+	"bugs": {
+		"url": "https://github.com/dieter.oberkofler@gmail.com/test-popup/issues"
+	},
+	"license": "MIT",
+	"author": "Dieter Oberkofler",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/dieter.oberkofler@gmail.com/test-popup.git"
+	},
+	"type": "module",
+	"scripts": {
+		"typecheck": "tsc --noEmit",
+		"lint": "oxlint",
+		"format": "oxfmt --write",
+		"format:check": "oxfmt --check",
+		"ci": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run build && pnpm run test",
+		"test": "vitest run",
+		"release": "release-it",
+		"create-changelog": "conventional-changelog -p angular -i CHANGELOG.md -s -r 0",
+		"prepare": "husky",
+		"dev": "vite",
+		"build": "vite build",
+		"preview": "vite preview",
+		"test:ui": "vitest",
+		"integration-test": "playwright test"
+	},
+	"dependencies": {
+		"debug": "4.4.3",
+		"zod": "4.3.6"
+	},
+	"devDependencies": {
+		"@commitlint/cli": "20.5.0",
+		"@commitlint/config-conventional": "20.5.0",
+		"@playwright/test": "1.59.1",
+		"@types/debug": "4.1.13",
+		"@types/node": "25.6.0",
+		"@vitest/browser": "4.1.4",
+		"@vitest/browser-playwright": "4.1.4",
+		"@vitest/coverage-v8": "4.1.4",
+		"conventional-changelog": "7.2.0",
+		"eslint-plugin-regexp": "3.1.0",
+		"husky": "9.1.7",
+		"oxfmt": "0.45.0",
+		"oxlint": "1.60.0",
+		"oxlint-tsgolint": "0.20.0",
+		"playwright": "1.59.1",
+		"release-it": "20.0.0",
+		"typescript": "6.0.2",
+		"vite": "8.0.8",
+		"vitest": "4.1.4"
+	},
+	"create-template-project": {
+		"template": "web-vanilla"
+	}
+}

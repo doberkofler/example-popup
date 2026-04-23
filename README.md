@@ -1,0 +1,48 @@
+# test-popup
+
+Popup example
+
+[![npm version](https://img.shields.io/npm/v/test-popup.svg)](https://www.npmjs.com/package/test-popup)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Node.js CI](https://github.com/dieter.oberkofler@gmail.com/test-popup/actions/workflows/node.js.yml/badge.svg)](https://github.com/dieter.oberkofler@gmail.com/test-popup/actions/workflows/node.js.yml)
+[![Coverage Status](https://coveralls.io/repos/github/dieter.oberkofler@gmail.com/test-popup/badge.svg?branch=main)](https://coveralls.io/github/dieter.oberkofler@gmail.com/test-popup?branch=main)
+
+## Development Workflow
+
+This project is built using **Vite 8** for high-performance development and bundling.
+
+### Available Scripts
+
+- `pnpm run dev`: Starts the development server.
+- `pnpm run build`: Builds the project for production.
+- `pnpm run preview`: Previews the production build.
+- `pnpm run test`: Runs the unit test suite (browser-based for web targets using **Vitest** and **Playwright**).
+- `pnpm run integration-test`: Runs integration tests using **Playwright**.
+- `pnpm run lint`: Lints and formats the codebase using **oxlint** and **oxfmt**.
+- `pnpm run ci`: Full CI pipeline (lint, build, test).
+
+## Getting Started
+
+1. **Install dependencies**:
+   ```bash
+   pnpm install
+   ```
+2. **Start development server**:
+   ```bash
+   pnpm run dev
+   ```
+3. **Run tests**:
+   ```bash
+   pnpm run test
+   pnpm run integration-test
+   ```
+
+## Tooling
+
+- **Vite 8**: Modern, ultra-fast development and build tool.
+- **Vitest**: Vite-native testing framework with browser support.
+- **Playwright**: Reliable E2E and browser automation.
+- **oxlint**: Extremely fast JavaScript/TypeScript linter.
+- **oxfmt**: High performance JavaScript / TypeScript formatter.
+- **Husky & Commitlint**: Ensuring high-quality commit messages.
+- **Conventional Changelog**: Automated changelog generation.
