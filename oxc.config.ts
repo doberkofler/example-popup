@@ -44,6 +44,7 @@ export const linter = defineConfig({
 		'eslint/no-warning-comments': 'off',
 		'eslint/no-undefined': 'off', // TODO: consider enabling
 		'eslint/no-plusplus': 'off',
+		'eslint/one-var': 'off', // NOTE: Combining `const` declarations conflicts with per-statement structure and exported declarations.
 		'eslint/sort-imports': 'off',
 		'eslint/sort-keys': 'off',
 		'eslint/no-ternary': 'off',
@@ -141,8 +142,10 @@ export const linter = defineConfig({
 		'react/react-in-jsx-scope': 'off',
 		'vitest/no-importing-vitest-globals': 'off',
 		'vitest/prefer-describe-function-title': 'off',
+		'vitest/prefer-expect-assertions': 'off', // NOTE: Requiring an assertion count in every test adds noise without improving signal.
 		'vitest/prefer-to-be-falsy': 'off', // NOTE: Pick strictness: keep prefer-strict-boolean-matchers, disable truthy/falsy rules.
 		'vitest/prefer-to-be-truthy': 'off', // NOTE: Pick strictness: keep prefer-strict-boolean-matchers, disable truthy/falsy rules.
+		'vitest/require-hook': 'off', // NOTE: Non-test modules legitimately perform top-level setup outside consumer-provided hooks.
 		'vitest/require-test-timeout': 'off',
 	},
 	overrides: [

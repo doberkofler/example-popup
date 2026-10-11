@@ -22,15 +22,15 @@ export class Popup {
 
 	#popup: HTMLElement | null = null;
 
-	readonly label: string;
+	public readonly label: string;
 
-	readonly content: string;
+	public readonly content: string;
 
 	/**
 	 * @param {string} label - Button label
 	 * @param {string} content - Popup inner HTML
 	 */
-	constructor(label: string, content: string) {
+	public constructor(label: string, content: string) {
 		this.label = label;
 		this.content = content;
 	}
@@ -65,7 +65,7 @@ export class Popup {
 	 * Renders the button and popup into the given container.
 	 * @param {HTMLElement} container - The container element to render into
 	 */
-	render(container: HTMLElement): void {
+	public render(container: HTMLElement): void {
 		if (this.#popup) {
 			throw new Error('already rendered');
 		}

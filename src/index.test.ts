@@ -1,5 +1,7 @@
-import {expect, test} from 'vitest';
+import {describe, expect, it} from 'vitest';
 
-test('dummy', () => {
-	expect(1 + 1).toBe(2);
+describe('dummy', () => {
+	it('adds', () => {
+		expect(1 + 1).toBe(2);
+	});
 });
