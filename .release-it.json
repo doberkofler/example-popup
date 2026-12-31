@@ -9,15 +9,24 @@
 		"tag": true,
 		"tagName": "v${version}",
 		"push": true,
-		"pushArgs": ["--follow-tags"]
+		"pushArgs": [
+			"--follow-tags"
+		]
 	},
 	"github": {
 		"release": true,
 		"autoGenerate": true
 	},
+	"plugins": {
+		"@release-it/conventional-changelog": {
+			"preset": {
+				"name": "conventionalcommits"
+			},
+			"infile": "CHANGELOG.md",
+			"ignoreRecommendedBump": true
+		}
+	},
 	"hooks": {
-		"before:init": "pnpm run verify",
-		"after:bump": "pnpm run create-changelog",
-		"before:git:commit": "git add CHANGELOG.md"
+		"before:init": "pnpm run verify"
 	}
 }
