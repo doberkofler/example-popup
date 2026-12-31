@@ -1,0 +1,16 @@
+{
+	"extends": "./tsconfig.json",
+	"compilerOptions": {
+		"types": ["node", "vite/client"] /* Include Node.js and Vite types for tests, E2E tests, and tooling config. */
+	},
+	"include": [
+		"src/**/*.test.ts",
+		"tests/**/*.ts",
+		"vite.config.ts",
+		"playwright.config.ts",
+		"oxc.config.ts",
+		"oxlint.config.ts",
+		"oxfmt.config.ts",
+		"knip.config.ts"
+	]
+}

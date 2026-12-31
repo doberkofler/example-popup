@@ -4,76 +4,66 @@ This document provides essential instructions for autonomous agents (like Cursor
 
 ## Build/Lint/Test
 
-- `pnpm run ci`: Runs lint, build, and all tests.
+- `pnpm run verify`: Runs typecheck, lint, knip, format check, build, coverage tests, and E2E tests.
 - `pnpm run dev`: Starts the development server.
+- `pnpm run build`: Builds the project for production.
+- `pnpm run typecheck`: Type-checks the application, tests, and tooling configuration.
+- `pnpm run lint`: Lints the codebase with Oxlint (type-aware).
+- `pnpm run knip`: Checks for unused files, exports, and dependencies.
+- `pnpm run format`: Formats code with Oxfmt.
+- `pnpm run format:check`: Verifies formatting with Oxfmt.
 - `pnpm run test`: Runs unit tests.
-- `pnpm run integration-test`: Runs integration tests.
+- `pnpm run test:coverage`: Runs unit tests with coverage.
+- `pnpm run test:e2e`: Runs E2E tests with Playwright.
 - `pnpm exec vitest <file>`: Runs a specific test file.
-- `pnpm run lint`: Lints and formats the codebase (oxlint + oxfmt).
 
 ## Project Overview
 
-A modern project built with test-popup, emphasizing type safety, performance, and best practices.
-
-## Build, Lint, and Test Commands
-
-### Core Commands
-
-- **Install dependencies:** `pnpm install`
-- **Build project:** `pnpm run build`
-- **Lint code:** `pnpm run lint` (runs `tsc`, `oxlint`, and `oxfmt`)
-- **Run all tests:** `pnpm run test` (uses `vitest` with coverage)
-- **Run CI suite:** `pnpm run ci` (lint + build + test)
-- **Run integration tests:** `pnpm run integration-test`
-
-### Targeted Testing
-
-- **Run a single test file:** `pnpm exec vitest src/index.test.ts`
-- **Run tests matching a pattern:** `pnpm exec vitest -t "feature"`
-- **Watch mode:** `pnpm exec vitest`
+A small browser popup example built with Vite, TypeScript, Vitest, and Playwright, emphasizing type safety, performance, and best practices.
 
 ## Code Style & Conventions
 
 ### Language & Runtime
 
-- **TypeScript:** Strict mode is mandatory. Use explicit types for function boundaries.
-- **Node.js:** Targets >= 22.0.0.
+- **TypeScript:** Strict mode is mandatory. Use explicit types for public function boundaries.
+- **Node.js:** Requires Node.js 26 or newer (`engines.node` is `>=26`).
 - **ESM:** The project uses ES Modules (`"type": "module"` in `package.json`).
+- **Bundler profile:** Vite owns the browser build; TypeScript uses `module: Preserve` and `moduleResolution: Bundler`.
 
 ### Imports
 
-- **Extensions:** Always use `.js` extensions in relative imports (e.g., `import { main } from './lib.js';`) to comply with ESM requirements in Node.js, even though source files are `.ts`.
 - **Built-ins:** Use the `node:` prefix for built-in modules (e.g., `import path from 'node:path';`).
+- **Relative source imports:** Follow Vite resolution; existing source imports use explicit `.ts` extensions.
+- **Types:** Use inline type specifiers in a single import declaration, e.g. `import {type KnipConfig} from 'knip';`.
 
 ### Formatting
 
-- **Tooling:** oxfmt is enforced via `pnpm run lint`.
-- **Indentation:** Tabs are used for indentation.
-- **Quotes:** Single quotes for strings, except when double quotes prevent escaping.
+- **Tooling:** Oxfmt is the sole formatter and is enforced via `pnpm run format:check`.
+- **Settings:** Tabs, single quotes, semicolons, no bracket spacing, print width 160.
 
 ### Architecture & Types
 
 - **Modularity:** Keep logic modularized.
-- **Type Safety:** Use `zod` for runtime schema validation and `z.infer` for type definitions.
+- **Type Safety:** Validate external or untrusted data at runtime before domain use; never use explicit or unsafe `any`.
 - **Immutability:** Prefer `readonly` and `const` where possible to ensure data integrity.
+- **Linting:** Oxlint runs with type-aware linting and strict correctness, nursery, pedantic, perf, restriction, style, and suspicious categories. Fix code instead of disabling rules.
 
 ### Naming Conventions
 
 - **Variables/Functions:** `camelCase`.
-- **Constants:** `UPPER_SNAKE_CASE`.
-- **Files:** `kebab-case.ts`.
+- **Constants:** `UPPER_SNAKE_CASE` for global constants.
+- **Files:** Follow existing conventions (`src/Popup.ts`, `*.config.ts`); tests mirror production filenames with `.test.ts` or `.e2e-test.ts` suffixes.
 
 ### Error Handling
 
-- **CLI Errors:** Throw descriptive errors.
+- **Errors:** Throw descriptive `Error` objects rather than literals.
 - **Safety:** Always use `try...finally` or `using` (if applicable) to ensure resources like file handles or connections are closed.
-- **Validation:** Validate all user inputs and CLI arguments using Zod schemas before processing.
 
 ## Mandatory Completion Protocol (Definition of Done)
 
 No task involving code changes is considered complete until the agent provides the following "Evidence of Done" in its final response:
 
-1. **CI Verification:** The agent MUST run `pnpm run ci` and include the full terminal output (showing `Found 0 warnings and 0 errors` and `Tests passed`).
+1. **Verification:** The agent MUST run `pnpm run verify` and include the full terminal output showing typecheck, Oxlint, Knip, Oxfmt, build, unit coverage tests, and Playwright E2E tests all pass.
 2. **Test Coverage:** The agent MUST ensure that all new code is covered by tests and all existing tests pass.
 
 **Failure to provide these logs means the task is INCOMPLETE.** The user is encouraged to reject any response that lacks this section.
@@ -81,6 +71,5 @@ No task involving code changes is considered complete until the agent provides t
 ## Git Workflow
 
 - **Conventional Commits:** Adhere to the specification (e.g., `feat:`, `fix:`, `chore:`, `test:`).
-- **Hooks:** Husky runs `pnpm run ci` on pre-commit. Do not bypass hooks.
+- **Hooks:** Husky runs `pnpm run verify` on pre-commit. Do not bypass hooks.
 - **Branches:** Use descriptive branch names like `feat/feature-name` or `fix/issue-description`.
-

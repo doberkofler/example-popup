@@ -27,8 +27,8 @@ export class Popup {
 	public readonly content: string;
 
 	/**
-	 * @param {string} label - Button label
-	 * @param {string} content - Popup inner HTML
+	 * @param label - Button label
+	 * @param content - Popup inner HTML
 	 */
 	public constructor(label: string, content: string) {
 		this.label = label;
@@ -45,7 +45,7 @@ export class Popup {
 
 	/**
 	 * Toggles this popup. Closes all others before opening.
-	 * @param {MouseEvent} e - The click event
+	 * @param e - The click event
 	 */
 	#toggle(e: MouseEvent): void {
 		if (!this.#popup) {
@@ -63,7 +63,7 @@ export class Popup {
 
 	/**
 	 * Renders the button and popup into the given container.
-	 * @param {HTMLElement} container - The container element to render into
+	 * @param container - The container element to render into
 	 */
 	public render(container: HTMLElement): void {
 		if (this.#popup) {

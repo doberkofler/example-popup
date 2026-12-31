@@ -63,24 +63,21 @@ temp/
 # ---------------------------
 coverage/
 .nyc_output/
+playwright-report/
+test-results/
+blob-report/
 
 # ---------------------------
 # Package managers
 # ---------------------------
+# Keep pnpm-lock.yaml; ignore lockfiles from other package managers.
 package-lock.json
 yarn.lock
-
-# NOTE:
-# keep EXACTLY ONE lockfile depending on PM:
-# - npm  -> keep package-lock.json
-# - yarn -> keep yarn.lock
-# - pnpm -> keep pnpm-lock.yaml
 
 # ---------------------------
 # Caches
 # ---------------------------
 .cache/
-.eslintcache
 .oxc_cache
 
 # ---------------------------

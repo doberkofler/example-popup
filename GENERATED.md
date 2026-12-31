@@ -49,9 +49,14 @@ You can run these commands from the project root using `pnpm run <command>`:
 | :--- | :--- |
 | `dev` | Starts the development server |
 | `build` | Builds the project for production |
+| `typecheck` | Type-checks source, tests, and tooling configuration |
 | `test` | Runs the unit test suite (Vitest) |
-| `lint` | Lints and formats the codebase |
-| `ci` | Runs lint, build, and test (used by CI/CD) |
+| `test:coverage` | Runs the unit test suite with coverage |
+| `test:e2e` | Runs end-to-end tests (Playwright) |
+| `lint` | Lints the codebase with Oxlint |
+| `knip` | Checks for unused files, exports, and dependencies |
+| `format` / `format:check` | Formats or verifies formatting with Oxfmt |
+| `verify` | Runs typecheck, lint, knip, format check, build, coverage tests, and E2E tests |
 
 ---
 
@@ -60,11 +65,12 @@ A standalone, blazing fast web application scaffolded with Vite.
 
 ### Source Files Generated
 - **`index.html`**: The main HTML entry point that loads your application scripts.
-- **`src/main.ts`**: The core TypeScript application logic where you can start adding DOM manipulation.
+- **`src/index.ts`**: The application entry point.
+- **`src/Popup.ts`**: The popup component.
 
 ### How to Enhance
 - Add new UI logic or Web Components inside the `src/` directory.
-- Create styling (`.css` or `.scss`) and import them directly into `main.ts`.
+- Create styling (`.css` or `.scss`) and import it directly into `src/index.ts`.
 
 ---
 
@@ -72,15 +78,16 @@ A standalone, blazing fast web application scaffolded with Vite.
 
 ### Unit Testing (Vitest)
 This project is pre-configured with **Vitest** for blazing-fast unit testing and coverage reporting.
-- **Where to put tests**: Create files with the `.test.ts` or `.spec.ts` extension next to your source files (e.g., `src/main.test.ts`).
+- **Where to put tests**: Create files with the `.test.ts` extension next to your source files (e.g., `src/index.test.ts`).
 - **How to run**: `pnpm run test`
 - **Watch mode**: `pnpm exec vitest` to automatically re-run tests on file changes.
-- **Coverage**: Coverage is generated automatically during the test run. Aim for high coverage on core logic!
+- **Coverage**: Run `pnpm run test:coverage` to generate coverage reports. Aim for high coverage on core logic!
 
 ### End-to-End (E2E) Testing
-Currently, only unit tests are scaffolded by default. To enhance your project's reliability, we highly recommend adding E2E testing:
-- **For Web Apps**: Consider installing [Playwright](https://playwright.dev/) (`pnpm create playwright`) to simulate real user interactions in the browser.
-- **For CLIs**: Consider using `execa` within your Vitest suite to invoke your compiled CLI binary and assert its `stdout`/`stderr` outputs.
+This project is configured with **Playwright** for browser tests.
+- **Where to put tests**: Add files matching `tests/e2e/**/*.e2e-test.ts`.
+- **Install browsers**: `pnpm exec playwright install chromium`
+- **How to run**: `pnpm run test:e2e`
 
 ---
 

@@ -1,7 +1,7 @@
 import {defineConfig, devices} from '@playwright/test';
 import {env} from 'node:process';
 
-const isCi = env.CI !== undefined;
+const isCi = env['CI'] !== undefined;
 
 export default defineConfig({
 	testDir: './tests/e2e',
@@ -9,7 +9,7 @@ export default defineConfig({
 	fullyParallel: true,
 	forbidOnly: isCi,
 	retries: isCi ? 2 : 0,
-	workers: isCi ? 1 : undefined,
+	...(isCi ? {workers: 1} : {}),
 	reporter: 'html',
 	use: {
 		baseURL: 'http://localhost:5173',
@@ -22,7 +22,7 @@ export default defineConfig({
 		},
 	],
 	webServer: {
-		command: 'npm run dev',
+		command: 'pnpm run dev',
 		url: 'http://localhost:5173',
 		reuseExistingServer: !isCi,
 	},
