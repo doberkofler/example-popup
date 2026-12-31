@@ -1,6 +1,7 @@
 {
 	"npm": {
-		"publish": false
+		"publish": false,
+		"allowSameVersion": true
 	},
 	"git": {
 		"requireCleanWorkingDir": true,
