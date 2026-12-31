@@ -1,11 +1,11 @@
-# 🚀 Project Setup Guide: test-popup
+# 🚀 Project Setup Guide: example-popup
 
 Welcome to your newly generated **web-vanilla** project! This document outlines what was scaffolded, the automated steps already completed, and the remaining manual adjustments required to finalize your setup.
 
 **Status:** 🟢 **Successfully Completed**
 
 ## 📦 What Was Generated
-* **Project Name:** `test-popup`
+* **Project Name:** `example-popup`
 * **Template Used:** `web-vanilla`
 * **Package Manager:** `pnpm`
 
@@ -22,7 +22,7 @@ The following tasks were executed during the generation process:
 
 ## ⏭️ Complete Skipped Steps Manually
 Some initialization steps were marked as *(Skipped)*. Use the guidance below to complete them yourself:
-- [ ] **Create and push GitHub repository manually:** Verify GitHub CLI auth with `gh auth status`, then run `gh repo create test-popup --public --source=. --remote=origin --push`.
+- [ ] **Create and push GitHub repository manually:** Verify GitHub CLI auth with `gh auth status`, then run `gh repo create example-popup --public --source=. --remote=origin --push`.
 
 ---
 

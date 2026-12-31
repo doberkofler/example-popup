@@ -1,6 +1,6 @@
-# Agent Guidelines: test-popup
+# Agent Guidelines: example-popup
 
-This document provides essential instructions for autonomous agents (like Cursor, GitHub Copilot, or CLI agents) working on the `test-popup` repository.
+This document provides essential instructions for autonomous agents (like Cursor, GitHub Copilot, or CLI agents) working on the `example-popup` repository.
 
 ## Build/Lint/Test
 

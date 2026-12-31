@@ -1,9 +1,9 @@
-# test-popup
+# example-popup
 
-Popup example
+Browser popup example built with Vite, TypeScript, Vitest, and Playwright.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Node.js CI](https://github.com/doberkofler/test-popup/actions/workflows/node.js.yml/badge.svg)](https://github.com/doberkofler/test-popup/actions/workflows/node.js.yml)
+[![Node.js CI](https://github.com/doberkofler/example-popup/actions/workflows/node.js.yml/badge.svg)](https://github.com/doberkofler/example-popup/actions/workflows/node.js.yml)
 
 ## Prerequisites
 

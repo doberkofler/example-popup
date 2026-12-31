@@ -1,20 +1,21 @@
 {
-	"name": "test-popup",
+	"name": "example-popup",
 	"version": "0.1.0",
 	"private": true,
-	"description": "Popup example",
+	"description": "Browser popup example built with Vite, TypeScript, Vitest, and Playwright.",
 	"keywords": [
+		"example",
 		"html"
 	],
-	"homepage": "https://github.com/doberkofler/test-popup#readme",
+	"homepage": "https://github.com/doberkofler/example-popup#readme",
 	"bugs": {
-		"url": "https://github.com/doberkofler/test-popup/issues"
+		"url": "https://github.com/doberkofler/example-popup/issues"
 	},
 	"license": "MIT",
 	"author": "Dieter Oberkofler",
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/doberkofler/test-popup.git"
+		"url": "git+https://github.com/doberkofler/example-popup.git"
 	},
 	"type": "module",
 	"scripts": {

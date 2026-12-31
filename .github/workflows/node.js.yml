@@ -37,6 +37,3 @@ jobs:
 
       - name: Verify
         run: pnpm run verify
-
-      - name: Coveralls GitHub Action
-        uses: coverallsapp/github-action@v2

@@ -2,7 +2,7 @@ import {test, expect} from '@playwright/test';
 
 test('has title', async ({page}) => {
 	await page.goto('/');
-	await expect(page).toHaveTitle(/test-popup/u);
+	await expect(page).toHaveTitle(/example-popup/u);
 });
 
 test('header is visible', async ({page}) => {
